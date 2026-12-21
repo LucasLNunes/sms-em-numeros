@@ -20,4 +20,6 @@ jobs:
           git fetch ./historico-sms.bundle refs/heads/main:refs/heads/projeto-local
           git switch projeto-local
           git merge --allow-unrelated-histories -s ours origin/main -m 'Importa o histórico de desenvolvimento local'
+          git restore --source=origin/main --staged --worktree .github/workflows
+          git commit --amend --no-edit
           git push origin HEAD:main
