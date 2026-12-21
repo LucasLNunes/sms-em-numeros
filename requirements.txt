@@ -1,1 +1,1 @@
-# Sem dependências externas. O workflow fixa Python 3.12.10.
+# Sem dependências externas. O workflow fixa Python 3.14.2.

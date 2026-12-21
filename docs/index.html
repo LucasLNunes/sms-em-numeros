@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS em números | Projeto integrador</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f1f5f4;color:#183941;font:16px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:48px 20px 64px} header{background:#173b42;color:#f1fcf8;border-radius:20px;padding:clamp(22px,6vw,52px)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;margin:10px 0} h2{margin:0 0 12px}
+section{background:#fff;border-radius:16px;margin-top:20px;padding:clamp(16px,4vw,32px)} img{display:block;width:100%;max-width:650px;margin:auto}
+.table{overflow-x:auto} table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap} th,td{padding:10px;border-bottom:1px solid #dce6e3}
+a{color:#08765d} footer{padding-top:22px} p:last-child{margin-bottom:0}
+</style></head>
+<body><main>
+<header><small>Projeto integrador · Lucas Nunes</small><h1>SMS em números</h1>
+<p>As palavras de um SMS ajudam a separar spam de mensagens legítimas melhor que os sinais numéricos?</p></header>
+<section><h2>Resultado</h2><p>O modelo de palavras ganhou 6.1 pontos percentuais de F1 em relação ao numérico.</p>
+<img src="comparacao.svg" alt="F1 de spam dos três modelos. Os valores também estão na tabela.">
+<div class="table"><table><thead><tr><th>Modelo</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1</th><th>FP</th><th>FN</th></tr></thead>
+<tbody><tr><th scope="row">Sempre legítimo</th><td>87,6%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0</td><td>160</td></tr><tr><th scope="row">Sinais numéricos</th><td>96,7%</td><td>86,4%</td><td>87,5%</td><td>87,0%</td><td>22</td><td>20</td></tr><tr><th scope="row">Palavras (BoW)</th><td>98,3%</td><td>94,2%</td><td>91,9%</td><td>93,0%</td><td>9</td><td>13</td></tr></tbody></table></div>
+<p>O baseline acerta muitos casos porque a maioria é legítima. Seu recall de spam é zero. FP é uma mensagem legítima sinalizada. FN é um spam que passou.</p>
+<p>Com palavras, 9 mensagens legítimas foram sinalizadas e 13 spams passaram. Com sinais numéricos, foram 22 e 20, respectivamente.</p>
+<a href="metricas.csv">Baixar métricas em CSV</a></section>
+<section><h2>Como fiz a comparação</h2><p>Usei 5159 mensagens únicas da SMS Spam Collection. Separei 3870 para treino e 1289 para teste, preservando a proporção de classes. No teste, 160 mensagens eram spam.</p>
+<p>Comparei uma regra que sempre prevê “legítimo”, um Naive Bayes com seis sinais numéricos e um Naive Bayes com contagem de palavras. Os dois modelos usaram o mesmo conjunto de teste.</p></section>
+<section><h2>Até onde o resultado vale</h2><p>A coleção reúne SMS antigos em inglês. Fontes diferentes para spam e mensagens legítimas, campanhas parecidas e uma única divisão podem influenciar os resultados. O desempenho em mensagens atuais em português precisa de avaliação própria.</p>
+<p>O processamento roda em CPU, sem GPU, APIs pagas ou consumo de tokens. A página publica apenas resultados agregados.</p></section>
+<footer>Fonte: <a href="https://doi.org/10.24432/C5CC84">SMS Spam Collection, UCI</a> · CC BY 4.0</footer>
+</main></body></html>
